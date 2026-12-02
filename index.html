@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elianicdev</title>
+  <style>
+    :root {
+      --bg: #07070a;
+      --surface: #100f16;
+      --surface-2: #171522;
+      --text: #f5f3ff;
+      --muted: #a7a0be;
+      --purple: #9d4edd;
+      --purple-bright: #c77dff;
+      --purple-dark: #5a189a;
+      --border: #282238;
+      --success: #c084fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, rgba(157, 78, 221, 0.14), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--purple-bright);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      border: 1px solid rgba(199, 125, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.2s ease, border-color 0.2s ease;
+      font-size: 0.92rem;
+    }
+
+    .btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--purple-bright);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple-bright);
+      filter: none;
+    }
+
+    .btn.is-open {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple-bright);
+      box-shadow: 0 0 0 2px rgba(199, 125, 255, 0.22);
+    }
+
+    /* Clean Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--purple-bright);
+    }
+
+    .bio-text {
+      color: var(--text);
+      max-width: 760px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Hidden until toggled */
+    .collapsible-section {
+      display: none;
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .collapsible-section.is-visible {
+      display: block;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--purple-bright);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Inline legend next to each control */
+    .option-row {
+      display: grid;
+      grid-template-columns: minmax(250px, 1.15fr) minmax(220px, 1fr);
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(167, 160, 190, 0.14);
+    }
+
+    .option-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .inline-tip {
+      font-size: 0.83rem;
+      color: var(--muted);
+      background: rgba(157, 78, 221, 0.07);
+      border-left: 2px solid var(--purple);
+      padding: 8px 11px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.88rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--purple-bright);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--purple-bright);
+      cursor: pointer;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.89rem;
+      font-weight: 500;
+    }
+
+    .check-card input {
+      accent-color: var(--purple-bright);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .result-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .big-number {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--purple-bright);
+      line-height: 1.1;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .stat-card small {
+      color: var(--muted);
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 3px;
+    }
+
+    .stat-card strong {
+      font-size: 1.08rem;
+    }
+
+    /* Individual work items opened on click */
+    .work-trigger-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .work-item-box {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .work-item-box.is-visible {
+      display: block;
+    }
+
+    .scenario-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .scenario-title {
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot-a {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--purple-bright);
+      display: inline-block;
+    }
+
+    .dot-b {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #7e22ce;
+      border: 1px solid #d8b4fe;
+      display: inline-block;
+    }
+
+    canvas {
+      width: 100%;
+      height: 260px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 18px;
+      display: block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      max-height: 250px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      position: sticky;
+      top: 0;
+    }
+
+    /* Always visible bottom contacts */
+    .contacts-section {
+      margin-top: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-item-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .contact-item-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-item-card a {
+      color: var(--purple-bright);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-item-card a:hover {
+      text-decoration: underline;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #status {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--success);
+    }
+
+    .note-inline {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .option-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="#" class="logo">Elianic<span>dev</span></a>
+      <div class="header-right">
+        <div class="lang-group" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="it">IT</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+        <button type="button" class="btn" id="toggleQuoteHeader">Fai un preventivo</button>
+      </div>
+    </header>
+
+    <!-- PAGINA DI APERTURA PULITA -->
+    <section class="hero">
+      <h1>Elianic<span>dev</span></h1>
+      <p class="bio-text" id="heroBio">
+        Ciao, sono Elia — sviluppatore web e creator digitale. Realizzo siti moderni, interfacce su misura e strumenti interattivi curati in ogni dettaglio, seguendo l'intero percorso dall'idea alla messa online. Punto su velocità, chiarezza e un design essenziale che funzioni davvero. Esplora i progetti, calcola una stima con il preventivatore oppure contattami a info@elianic.dev.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn" id="toggleQuoteHero">Fai un preventivo</button>
+        <button type="button" class="btn btn-outline" id="toggleWorksSection">Esempi di lavori</button>
+        <a href="#contatti-section" class="btn btn-outline" id="goContactsBtn">Contatti</a>
+      </div>
+    </section>
+
+    <!-- PREVENTIVATORE (VISIBILE SOLO SE PREMUTO) -->
+    <section id="preventivo-section" class="collapsible-section">
+      <div class="section-head">
+        <span class="section-tag" id="prevTag">Preventivo</span>
+        <h2 id="prevTitle">Fai un preventivo</h2>
+        <p id="prevSubtitle">Ogni opzione ha la sua spiegazione accanto.</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="option-row">
+            <div class="field">
+              <label for="tipoProgetto" id="lblTipoProgetto">Tipologia di progetto</label>
+              <select id="tipoProgetto">
+                <option value="120" data-days="3" id="optTipo1">Landing page singola (€120)</option>
+                <option value="220" data-days="5" id="optTipo2">Mini-sito vetrina (€220)</option>
+                <option value="160" data-days="4" id="optTipo3">Calcolatore / Tool su misura (€160)</option>
+                <option value="280" data-days="7" id="optTipo4">Sito completo + simulatore (€280)</option>
+              </select>
+            </div>
+            <div class="inline-tip" id="tipTipoProgetto">
+              Scegli la struttura base: una singola pagina promozionale, una vetrina a più sezioni, un calcolatore interattivo o entrambi insieme.
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="field">
+              <label for="numExtraPagine"><span id="lblExtraNum">Sezioni o calcoli extra</span>: <strong id="labelPagine">0</strong></label>
+              <input type="range" id="numExtraPagine" min="0" max="6" value="0" />
+            </div>
+            <div class="inline-tip" id="tipExtraNum">
+              Aggiunge blocchi extra (FAQ, galleria, listino) o formule di calcolo supplementari (+€25 ciascuno).
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label class="check-card">
+              <input type="checkbox" class="prev-extra" value="35" data-days="1" />
+              <span id="lblExtraForm">Modulo contatto / prenotazione (+€35)</span>
+            </label>
+            <div class="inline-tip" id="tipExtraForm">
+              Collega richieste e messaggi direttamente a WhatsApp, email o un modulo strutturato.
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label class="check-card">
+              <input type="checkbox" class="prev-extra" value="45" data-days="1" />
+              <span id="lblExtraChart">Grafici interattivi o riepilogo (+€45)</span>
+            </label>
+            <div class="inline-tip" id="tipExtraChart">
+              Visualizza dati, curve e tabelle dinamiche per rendere i risultati più leggibili.
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label class="check-card">
+              <input type="checkbox" class="prev-extra" value="30" data-days="0" />
+              <span id="lblExtraHost">Pubblicazione online e link (+€30)</span>
+            </label>
+            <div class="inline-tip" id="tipExtraHost">
+              Mette online il progetto su hosting web e verifica il link su smartphone e computer.
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label class="check-card">
+              <input type="checkbox" id="urgenza" value="1.25" />
+              <span id="lblExtraUrg">Consegna prioritaria (+25%)</span>
+            </label>
+            <div class="inline-tip" id="tipExtraUrg">
+              Dà priorità alla lavorazione aumentando la stima del 25% e riducendo i tempi previsti.
+            </div>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div>
+            <small style="color: var(--muted);" id="lblStima">Stima indicativa</small>
+            <div class="big-number" id="prevTotale">€ 120</div>
+            <p style="color: var(--muted); font-size: 0.92rem; margin-top: 8px;" id="prevDettagli">
+              Tempo stimato di consegna: 3 giorni lavorativi.
+            </p>
+          </div>
+          <div class="stat-card">
+            <small id="lblInclusoTitle">Sempre incluso</small>
+            <span style="font-size: 0.9rem;" id="lblInclusoDesc">
+              Layout responsive mobile/desktop, codice pulito e 2 giri di modifiche.
+            </span>
+          </div>
+          <a href="#contatti-section" class="btn" id="btnSendQuote">Porta questa stima nei contatti</a>
+        </div>
+      </div>
+
+      <p class="note-inline" id="prevDisclaimer">
+        Stima orientativa per progetti web e tool interattivi; i dettagli finali vengono confermati prima dell'avvio.
+      </p>
+    </section>
+
+    <!-- ESEMPI DI LAVORI (VISIBILI SOLO SE PREMUTI) -->
+    <section id="esempi-section" class="collapsible-section">
+      <div class="section-head">
+        <span class="section-tag" id="exTag">Portfolio</span>
+        <h2 id="exTitle">Esempi di lavori</h2>
+        <p id="exSubtitle">Premi una voce qui sotto per aprire il relativo esempio interattivo.</p>
+      </div>
+
+      <div class="work-trigger-row">
+        <button type="button" class="btn btn-outline" data-work="eventi" id="btnWorkEventi">Eventi &amp; Locali</button>
+        <button type="button" class="btn btn-outline" data-work="costi" id="btnWorkCosti">Calcolatore Costi &amp; Risparmio</button>
+        <button type="button" class="btn btn-outline" data-work="finanza" id="btnWorkFinanza">Tassi &amp; Tempo</button>
+      </div>
+
+      <!-- 1. EVENTI & LOCALI -->
+      <div id="work-eventi" class="work-item-box">
+        <div class="grid-2">
+          <div>
+            <div class="option-row">
+              <div class="field">
+                <label for="evPersone"><span id="lblEvGuests">Partecipanti</span>: <strong id="labelGuests">60</strong></label>
+                <input type="range" id="evPersone" min="10" max="300" step="5" value="60" />
+              </div>
+              <div class="inline-tip" id="tipEvGuests">
+                Numero stimato di persone per calcolare posti, porzioni e consumi base.
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="field">
+                <label for="evOre"><span id="lblEvHours">Durata (ore)</span>: <strong id="labelHours">4 h</strong></label>
+                <input type="range" id="evOre" min="1" max="12" value="4" />
+              </div>
+              <div class="inline-tip" id="tipEvHours">
+                Durata complessiva dell'evento o della serata per stimare servizio e drink.
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="field">
+                <label for="evFormula" id="lblEvFormula">Formula evento / locale</label>
+                <select id="evFormula">
+                  <option value="18" id="optEv1">Aperitivo &amp; Drink (€18/pers.)</option>
+                  <option value="32" selected id="optEv2">Cena / Menu fisso (€32/pers.)</option>
+                  <option value="24" id="optEv3">Festa / Serata privata (€24/pers.)</option>
+                </select>
+              </div>
+              <div class="inline-tip" id="tipEvFormula">
+                Tariffa orientativa per persona in base al tipo di servizio proposto dal locale.
+              </div>
+            </div>
+
+            <div class="option-row">
+              <label class="check-card">
+                <input type="checkbox" class="ev-extra" value="180" />
+                <span id="lblEvDj">Audio / DJ / Animazione (+€180)</span>
+              </label>
+              <div class="inline-tip" id="tipEvDj">
+                Aggiunge un forfait fisso per impianto audio, console o intrattenimento.
+              </div>
+            </div>
+
+            <div class="option-row">
+              <label class="check-card">
+                <input type="checkbox" class="ev-extra" value="120" />
+                <span id="lblEvAllest">Allestimento &amp; QR menu/foto (+€120)</span>
+              </label>
+              <div class="inline-tip" id="tipEvAllest">
+                Include allestimento base e pagina web/QR rapida per menu o condivisione foto.
+              </div>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <small style="color: var(--muted);" id="lblEvBudget">Stima budget evento</small>
+              <div class="big-number" id="evTotale">€ 2.160</div>
+              <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;" id="evMedia">
+                € 36 / pers.
+              </p>
+            </div>
+            <div class="grid-3">
+              <div class="stat-card">
+                <small id="lblEvSeats">Posti / Tavoli (~4/tav.)</small>
+                <strong id="evTavoli">15</strong>
+              </div>
+              <div class="stat-card">
+                <small id="lblEvDrinks">Drink stimati</small>
+                <strong id="evDrink">180</strong>
+              </div>
+              <div class="stat-card">
+                <small id="lblEvStaff">Staff suggerito</small>
+                <strong id="evStaff">3</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note-inline" id="evDisclaimer">
+          Simulatore configurabile per locali, bar e organizzatori di eventi: ogni regola e prezzo è personalizzabile.
+        </p>
+      </div>
+
+      <!-- 2. CALCOLATORE COSTI & RISPARMIO -->
+      <div id="work-costi" class="work-item-box">
+        <div class="grid-2">
+          <div>
+            <div class="option-row">
+              <div class="field">
+                <label for="costAttuale" id="lblCostCurrent">Costo mensile attuale (€)</label>
+                <input type="number" id="costAttuale" value="90" min="0" step="5" />
+              </div>
+              <div class="inline-tip" id="tipCostCurrent">
+                Quanto spendi oggi al mese tra abbonamenti, consumi o servizio attuale.
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="field">
+                <label for="costAlternativa" id="lblCostAlt">Costo mensile alternativa (€)</label>
+                <input type="number" id="costAlternativa" value="55" min="0" step="5" />
+              </div>
+              <div class="inline-tip" id="tipCostAlt">
+                Costo mensile stimato passando a un'altra formula, piano o fornitore.
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="field">
+                <label for="costSetup" id="lblCostSetup">Costo iniziale / attivazione (€)</label>
+                <input type="number" id="costSetup" value="120" min="0" step="10" />
+              </div>
+              <div class="inline-tip" id="tipCostSetup">
+                Eventuale spesa una tantum iniziale per attivazione, passaggio o configurazione.
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="field">
+                <label for="costMesi"><span id="lblCostMonths">Mesi di confronto</span>: <strong id="labelCostMonths">12</strong></label>
+                <input type="range" id="costMesi" min="1" max="36" value="12" />
+              </div>
+              <div class="inline-tip" id="tipCostMonths">
+                Periodo in mesi su cui calcolare spesa totale e risparmio netto.
+              </div>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <small style="color: var(--muted);" id="lblCostNet">Risparmio netto nel periodo</small>
+              <div class="big-number" id="costNetto">€ 300</div>
+              <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;" id="costBreakEven">
+                Break-even: 4 mesi
+              </p>
+            </div>
+            <div class="grid-2" style="gap: 10px;">
+              <div class="stat-card">
+                <small id="lblCostTotCur">Totale attuale</small>
+                <strong id="costTotAtt">€ 1.080</strong>
+              </div>
+              <div class="stat-card">
+                <small id="lblCostTotAlt">Totale alternativa</small>
+                <strong id="costTotAlt">€ 780</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. TASSI & TEMPO -->
+      <div id="work-finanza" class="work-item-box">
+        <div class="option-row">
+          <div class="field">
+            <label for="intAnni"><span id="lblYears">Periodo</span>: <strong id="labelAnni">10 anni</strong></label>
+            <input type="range" id="intAnni" min="1" max="30" value="10" />
+          </div>
+          <div class="inline-tip" id="tipYears">
+            Sposta il cursore (1–30 anni) per confrontare i due scenari nel tempo.
+          </div>
+        </div>
+
+        <div class="option-row">
+          <div class="field">
+            <label for="intRegime" id="lblRegime">Regime di interesse</label>
+            <select id="intRegime">
+              <option value="composto" selected id="optComp">Interesse composto (mensile)</option>
+              <option value="semplice" id="optSimp">Interesse semplice</option>
+            </select>
+          </div>
+          <div class="inline-tip" id="tipRegime">
+            Composto: gli interessi generano nuovi interessi. Semplice: calcolato sul capitale versato.
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="scenario-box">
+            <div class="scenario-title"><span class="dot-a"></span> <span id="scenATitle">Scenario A</span></div>
+            <div class="grid-3" style="gap: 10px;">
+              <div class="field">
+                <label for="capA" id="lblCapA">Iniziale (€)</label>
+                <input type="number" id="capA" value="1000" min="0" step="100" />
+              </div>
+              <div class="field">
+                <label for="mensA" id="lblMensA">Mensile (€)</label>
+                <input type="number" id="mensA" value="100" min="0" step="10" />
+              </div>
+              <div class="field">
+                <label for="tassoA" id="lblRateA">Tasso (%)</label>
+                <input type="number" id="tassoA" value="6" min="0" max="50" step="0.1" />
+              </div>
+            </div>
+            <div class="inline-tip" style="margin-bottom: 10px;" id="tipScenA">
+              Capitale iniziale, versamento mensile e tasso annuo per Scenario A.
+            </div>
+            <div class="stat-card">
+              <small id="lblFinalA">Montante finale A</small>
+              <strong id="resA" style="color: var(--purple-bright); font-size: 1.25rem;">€ 18.207</strong>
+              <small id="subA" style="margin-top: 4px;">€ 13.000 | +€ 5.207</small>
+            </div>
+          </div>
+
+          <div class="scenario-box">
+            <div class="scenario-title"><span class="dot-b"></span> <span id="scenBTitle">Scenario B</span></div>
+            <div class="grid-3" style="gap: 10px;">
+              <div class="field">
+                <label for="capB" id="lblCapB">Iniziale (€)</label>
+                <input type="number" id="capB" value="1000" min="0" step="100" />
+              </div>
+              <div class="field">
+                <label for="mensB" id="lblMensB">Mensile (€)</label>
+                <input type="number" id="mensB" value="100" min="0" step="10" />
+              </div>
+              <div class="field">
+                <label for="tassoB" id="lblRateB">Tasso (%)</label>
+                <input type="number" id="tassoB" value="2.5" min="0" max="50" step="0.1" />
+              </div>
+            </div>
+            <div class="inline-tip" style="margin-bottom: 10px;" id="tipScenB">
+              Parametri alternativi per Scenario B da confrontare con Scenario A.
+            </div>
+            <div class="stat-card">
+              <small id="lblFinalB">Montante finale B</small>
+              <strong id="resB" style="color: #d8b4fe; font-size: 1.25rem;">€ 14.883</strong>
+              <small id="subB" style="margin-top: 4px;">€ 13.000 | +€ 1.883</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="margin-top: 14px; text-align: center;">
+          <small id="lblDiffTitle">Confronto finale tra i due scenari</small>
+          <strong id="diffAB" style="color: var(--purple-bright);">+ € 3.324 (A &gt; B)</strong>
+        </div>
+
+        <canvas id="interestChart" width="900" height="260"></canvas>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="thYear">Anno</th>
+                <th id="thDepA">Versato A</th>
+                <th id="thTotA">Totale A</th>
+                <th id="thDepB">Versato B</th>
+                <th id="thTotB">Totale B</th>
+                <th id="thDiff">Differenza</th>
+              </tr>
+            </thead>
+            <tbody id="interestTableBody"></tbody>
+          </table>
+        </div>
+        <p class="note-inline" id="finDisclaimer">
+          Simulazione matematica illustrativa senza imposte, commissioni o inflazione.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTATTI IN BASSO -->
+    <section id="contatti-section" class="contacts-section">
+      <div class="section-head">
+        <span class="section-tag" id="cntTag">Contatti</span>
+        <h2 id="cntTitle">Contatti</h2>
+        <p id="cntSubtitle">Scrivimi su WhatsApp o all'indirizzo email qui sotto.</p>
+      </div>
+
+      <div class="contact-cards">
+        <div class="contact-item-card">
+          <small id="lblPhone">Telefono / WhatsApp</small>
+          <a href="https://wa.me/393201468001" target="_blank" rel="noopener noreferrer">+39 3201468001</a>
+        </div>
+        <div class="contact-item-card">
+          <small id="lblEmail">Email</small>
+          <a href="mailto:info@elianic.dev">info@elianic.dev</a>
+        </div>
+      </div>
+
+      <form id="whatsappForm" class="form-row">
+        <input type="text" id="nome" placeholder="Il tuo nome o attività" required />
+        <textarea id="messaggio" placeholder="Descrivi il progetto o la richiesta..." required></textarea>
+        <button type="submit" class="btn" id="btnWaSubmit">Invia messaggio su WhatsApp</button>
+      </form>
+      <div id="status"></div>
+    </section>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "393201468001";
+    let currentLang = "it";
+
+    const I18N = {
+      it: {
+        hdrQuoteBtn: "Fai un preventivo",
+        heroBio: "Ciao, sono Elia — sviluppatore web e creator digitale. Realizzo siti moderni, interfacce su misura e strumenti interattivi curati in ogni dettaglio, seguendo l'intero percorso dall'idea alla messa online. Punto su velocità, chiarezza e un design essenziale che funzioni davvero. Esplora i progetti, calcola una stima con il preventivatore oppure contattami a info@elianic.dev.",
+        toggleQuoteHero: "Fai un preventivo",
+        toggleWorksSection: "Esempi di lavori",
+        goContactsBtn: "Contatti",
+        prevTag: "Preventivo",
+        prevTitle: "Fai un preventivo",
+        prevSubtitle: "Ogni opzione ha la sua spiegazione accanto.",
+        lblTipoProgetto: "Tipologia di progetto",
+        optTipo1: "Landing page singola (€120)",
+        optTipo2: "Mini-sito vetrina (€220)",
+        optTipo3: "Calcolatore / Tool su misura (€160)",
+        optTipo4: "Sito completo + simulatore (€280)",
+        tipTipoProgetto: "Scegli la struttura base: una singola pagina promozionale, una vetrina a più sezioni, un calcolatore interattivo o entrambi insieme.",
+        lblExtraNum: "Sezioni o calcoli extra",
+        tipExtraNum: "Aggiunge blocchi extra (FAQ, galleria, listino) o formule di calcolo supplementari (+€25 ciascuno).",
+        lblExtraForm: "Modulo contatto / prenotazione (+€35)",
+        tipExtraForm: "Collega richieste e messaggi direttamente a WhatsApp, email o un modulo strutturato.",
+        lblExtraChart: "Grafici interattivi o riepilogo (+€45)",
+        tipExtraChart: "Visualizza dati, curve e tabelle dinamiche per rendere i risultati più leggibili.",
+        lblExtraHost: "Pubblicazione online e link (+€30)",
+        tipExtraHost: "Mette online il progetto su hosting web e verifica il link su smartphone e computer.",
+        lblExtraUrg: "Consegna prioritaria (+25%)",
+        tipExtraUrg: "Dà priorità alla lavorazione aumentando la stima del 25% e riducendo i tempi previsti.",
+        lblStima: "Stima indicativa",
+        lblInclusoTitle: "Sempre incluso",
+        lblInclusoDesc: "Layout responsive mobile/desktop, codice pulito e 2 giri di modifiche.",
+        btnSendQuote: "Porta questa stima nei contatti",
+        prevDisclaimer: "Stima orientativa per progetti web e tool interattivi; i dettagli finali vengono confermati prima dell'avvio.",
+        daysWord: (d) => `Tempo stimato di consegna: ${d} ${d === 1 ? "giorno lavorativo" : "giorni lavorativi"}.`,
+        exTag: "Portfolio",
+        exTitle: "Esempi di lavori",
+        exSubtitle: "Premi una voce qui sotto per aprire il relativo esempio interattivo.",
+        btnWorkEventi: "Eventi & Locali",
+        btnWorkCosti: "Calcolatore Costi & Risparmio",
+        btnWorkFinanza: "Tassi & Tempo",
+        lblEvGuests: "Partecipanti",
+        tipEvGuests: "Numero stimato di persone per calcolare posti, porzioni e consumi base.",
+        lblEvHours: "Durata (ore)",
+        tipEvHours: "Durata complessiva dell'evento o della serata per stimare servizio e drink.",
+        lblEvFormula: "Formula evento / locale",
+        optEv1: "Aperitivo & Drink (€18/pers.)",
+        optEv2: "Cena / Menu fisso (€32/pers.)",
+        optEv3: "Festa / Serata privata (€24/pers.)",
+        tipEvFormula: "Tariffa orientativa per persona in base al tipo di servizio proposto dal locale.",
+        lblEvDj: "Audio / DJ / Animazione (+€180)",
+        tipEvDj: "Aggiunge un forfait fisso per impianto audio, console o intrattenimento.",
+        lblEvAllest: "Allestimento & QR menu/foto (+€120)",
+        tipEvAllest: "Include allestimento base e pagina web/QR rapida per menu o condivisione foto.",
+        lblEvBudget: "Stima budget evento",
+        lblEvSeats: "Posti / Tavoli (~4/tav.)",
+        lblEvDrinks: "Drink stimati",
+        lblEvStaff: "Staff suggerito",
+        evDisclaimer: "Simulatore configurabile per locali, bar e organizzatori di eventi: ogni regola e prezzo è personalizzabile.",
+        lblCostCurrent: "Costo mensile attuale (€)",
+        tipCostCurrent: "Quanto spendi oggi al mese tra abbonamenti, consumi o servizio attuale.",
+        lblCostAlt: "Costo mensile alternativa (€)",
+        tipCostAlt: "Costo mensile stimato passando a un'altra formula, piano o fornitore.",
+        lblCostSetup: "Costo iniziale / attivazione (€)",
+        tipCostSetup: "Eventuale spesa una tantum iniziale per attivazione, passaggio o configurazione.",
+        lblCostMonths: "Mesi di confronto",
+        tipCostMonths: "Periodo in mesi su cui calcolare spesa totale e risparmio netto.",
+        lblCostNet: "Risparmio netto nel periodo",
+        lblCostTotCur: "Totale attuale",
+        lblCostTotAlt: "Totale alternativa",
+        lblYears: "Periodo",
+        yearsWord: (y) => `${y} ${y === 1 ? "anno" : "anni"}`,
+        tipYears: "Sposta il cursore (1–30 anni) per confrontare i due scenari nel tempo.",
+        lblRegime: "Regime di interesse",
+        optComp: "Interesse composto (mensile)",
+        optSimp: "Interesse semplice",
+        tipRegime: "Composto: gli interessi generano nuovi interessi. Semplice: calcolato sul capitale versato.",
+        scenATitle: "Scenario A",
+        lblCapA: "Iniziale (€)",
+        lblMensA: "Mensile (€)",
+        lblRateA: "Tasso (%)",
+        tipScenA: "Capitale iniziale, versamento mensile e tasso annuo per Scenario A.",
+        lblFinalA: "Montante finale A",
+        scenBTitle: "Scenario B",
+        lblCapB: "Iniziale (€)",
+        lblMensB: "Mensile (€)",
+        lblRateB: "Tasso (%)",
+        tipScenB: "Parametri alternativi per Scenario B da confrontare con Scenario A.",
+        lblFinalB: "Montante finale B",
+        lblDiffTitle: "Confronto finale tra i due scenari",
+        thYear: "Anno",
+        thDepA: "Versato A",
+        thTotA: "Totale A",
+        thDepB: "Versato B",
+        thTotB: "Totale B",
+        thDiff: "Differenza",
+        finDisclaimer: "Simulazione matematica illustrativa senza imposte, commissioni o inflazione.",
+        cntTag: "Contatti",
+        cntTitle: "Contatti",
+        cntSubtitle: "Scrivimi su WhatsApp o all'indirizzo email qui sotto.",
+        lblPhone: "Telefono / WhatsApp",
+        lblEmail: "Email",
+        phName: "Il tuo nome o attività",
+        phMsg: "Descrivi il progetto o la richiesta...",
+        btnWaSubmit: "Invia messaggio su WhatsApp",
+        waOpening: "Apertura di WhatsApp verso +39 3201468001...",
+        waQuotePrefix: "Stima preventivo"
+      },
+      en: {
+        hdrQuoteBtn: "Get a quote",
+        heroBio: "Hi, I'm Elia — web developer and digital creator. I build modern websites, custom interfaces, and interactive tools crafted in every detail, guiding the full journey from idea to launch. I focus on speed, clarity, and essential design that genuinely works. Explore the projects, estimate costs with the quote calculator, or reach out at info@elianic.dev.",
+        toggleQuoteHero: "Get a quote",
+        toggleWorksSection: "Work examples",
+        goContactsBtn: "Contacts",
+        prevTag: "Quote",
+        prevTitle: "Get a quote",
+        prevSubtitle: "Each option has its explanation right beside it.",
+        lblTipoProgetto: "Project type",
+        optTipo1: "Single landing page (€120)",
+        optTipo2: "Mini showcase site (€220)",
+        optTipo3: "Custom calculator / tool (€160)",
+        optTipo4: "Full site + simulator (€280)",
+        tipTipoProgetto: "Choose the base structure: single promotional page, multi-section showcase, interactive calculator, or both.",
+        lblExtraNum: "Extra sections or calculations",
+        tipExtraNum: "Adds extra blocks (FAQ, gallery, pricing) or additional calculation formulas (+€25 each).",
+        lblExtraForm: "Contact / booking form (+€35)",
+        tipExtraForm: "Connects inquiries directly to WhatsApp, email, or a structured form.",
+        lblExtraChart: "Interactive charts or summary (+€45)",
+        tipExtraChart: "Displays charts, curves, and dynamic tables for clearer insights.",
+        lblExtraHost: "Online hosting & live link (+€30)",
+        tipExtraHost: "Publishes the project online and tests the link across mobile and desktop.",
+        lblExtraUrg: "Priority delivery (+25%)",
+        tipExtraUrg: "Prioritizes your build with a +25% estimate and shorter delivery time.",
+        lblStima: "Estimated price",
+        lblInclusoTitle: "Always included",
+        lblInclusoDesc: "Mobile/desktop responsive layout, clean code, and 2 revision rounds.",
+        btnSendQuote: "Send estimate to contacts",
+        prevDisclaimer: "Indicative estimate for web projects and interactive tools; final scope is confirmed before starting.",
+        daysWord: (d) => `Estimated delivery: ${d} ${d === 1 ? "business day" : "business days"}.`,
+        exTag: "Portfolio",
+        exTitle: "Work examples",
+        exSubtitle: "Click an item below to open its interactive example.",
+        btnWorkEventi: "Events & Venues",
+        btnWorkCosti: "Cost & Savings Calculator",
+        btnWorkFinanza: "Rates & Time",
+        lblEvGuests: "Guests",
+        tipEvGuests: "Estimated headcount to calculate seats, portions, and baseline consumption.",
+        lblEvHours: "Duration (hours)",
+        tipEvHours: "Total event duration to estimate service and drinks.",
+        lblEvFormula: "Event / venue package",
+        optEv1: "Aperitif & Drinks (€18/guest)",
+        optEv2: "Dinner / Set menu (€32/guest)",
+        optEv3: "Private party (€24/guest)",
+        tipEvFormula: "Indicative per-guest rate based on the venue package.",
+        lblEvDj: "Audio / DJ / Entertainment (+€180)",
+        tipEvDj: "Adds a flat fee for sound system, DJ gear, or entertainment.",
+        lblEvAllest: "Setup & QR menu/photos (+€120)",
+        tipEvAllest: "Includes basic setup plus a fast QR web page for menu or photo sharing.",
+        lblEvBudget: "Estimated event budget",
+        lblEvSeats: "Tables (~4/table)",
+        lblEvDrinks: "Estimated drinks",
+        lblEvStaff: "Suggested staff",
+        evDisclaimer: "Configurable simulator for venues and event planners: every rule and rate can be customized.",
+        lblCostCurrent: "Current monthly cost (€)",
+        tipCostCurrent: "What you currently pay per month across subscriptions, usage, or service.",
+        lblCostAlt: "Alternative monthly cost (€)",
+        tipCostAlt: "Estimated monthly cost after switching plan, setup, or provider.",
+        lblCostSetup: "Initial / setup cost (€)",
+        tipCostSetup: "One-time upfront cost for activation, migration, or setup.",
+        lblCostMonths: "Comparison months",
+        tipCostMonths: "Timeframe in months to compute total spend and net savings.",
+        lblCostNet: "Net savings in period",
+        lblCostTotCur: "Current total",
+        lblCostTotAlt: "Alternative total",
+        lblYears: "Time horizon",
+        yearsWord: (y) => `${y} ${y === 1 ? "year" : "years"}`,
+        tipYears: "Move the slider (1–30 years) to compare both scenarios over time.",
+        lblRegime: "Interest type",
+        optComp: "Compound interest (monthly)",
+        optSimp: "Simple interest",
+        tipRegime: "Compound: earned interest compounds over time. Simple: calculated on contributed principal only.",
+        scenATitle: "Scenario A",
+        lblCapA: "Initial (€)",
+        lblMensA: "Monthly (€)",
+        lblRateA: "Rate (%)",
+        tipScenA: "Starting capital, monthly contribution, and estimated annual rate for Scenario A.",
+        lblFinalA: "Final balance A",
+        scenBTitle: "Scenario B",
+        lblCapB: "Initial (€)",
+        lblMensB: "Monthly (€)",
+        lblRateB: "Rate (%)",
+        tipScenB: "Alternative settings for Scenario B to compare rate or contribution differences.",
+        lblFinalB: "Final balance B",
+        lblDiffTitle: "Final difference between scenarios",
+        thYear: "Year",
+        thDepA: "Contributed A",
+        thTotA: "Total A",
+        thDepB: "Contributed B",
+        thTotB: "Total B",
+        thDiff: "Difference",
+        finDisclaimer: "Illustrative math simulation excluding taxes, fees, or inflation.",
+        cntTag: "Contacts",
+        cntTitle: "Contacts",
+        cntSubtitle: "Message me on WhatsApp or at the email address below.",
+        lblPhone: "Phone / WhatsApp",
+        lblEmail: "Email",
+        phName: "Your name or business",
+        phMsg: "Describe your project or request...",
+        btnWaSubmit: "Send message on WhatsApp",
+        waOpening: "Opening WhatsApp to +39 3201468001...",
+        waQuotePrefix: "Quote estimate"
+      },
+      fr: {
+        hdrQuoteBtn: "Demander un devis",
+        heroBio: "Bonjour, je suis Elia — développeur web et créateur numérique. Je réalise des sites modernes, des interfaces sur mesure et des outils interactifs soignés dans les moindres détails, de l'idée jusqu'à la mise en ligne. Je mise sur la vitesse, la clarté et un design essentiel qui fonctionne vraiment. Explorez les projets, estimez un budget avec le devis ou contactez-moi à info@elianic.dev.",
+        toggleQuoteHero: "Demander un devis",
+        toggleWorksSection: "Exemples de projets",
+        goContactsBtn: "Contacts",
+        prevTag: "Devis",
+        prevTitle: "Demander un devis",
+        prevSubtitle: "Chaque option comporte son explication juste à côté.",
+        lblTipoProgetto: "Type de projet",
+        optTipo1: "Landing page unique (€120)",
+        optTipo2: "Mini-site vitrine (€220)",
+        optTipo3: "Calculateur / Outil sur mesure (€160)",
+        optTipo4: "Site complet + simulateur (€280)",
+        tipTipoProgetto: "Choisissez la base : page promotionnelle unique, vitrine multi-sections, calculateur interactif ou les deux.",
+        lblExtraNum: "Sections ou calculs supplémentaires",
+        tipExtraNum: "Ajoute des blocs (FAQ, galerie, tarifs) ou formules de calcul en plus (+€25 chacun).",
+        lblExtraForm: "Formulaire contact / réservation (+€35)",
+        tipExtraForm: "Relie les demandes directement à WhatsApp, l'e-mail ou un formulaire dédié.",
+        lblExtraChart: "Graphiques interactifs ou résumé (+€45)",
+        tipExtraChart: "Affiche graphiques, courbes et tableaux dynamiques pour plus de clarté.",
+        lblExtraHost: "Mise en ligne et lien (+€30)",
+        tipExtraHost: "Publie le projet en ligne et vérifie le lien sur mobile et ordinateur.",
+        lblExtraUrg: "Livraison prioritaire (+25%)",
+        tipExtraUrg: "Donne la priorité au projet avec +25% sur l'estimation et un délai réduit.",
+        lblStima: "Estimation indicative",
+        lblInclusoTitle: "Toujours inclus",
+        lblInclusoDesc: "Affichage mobile/ordinateur, code propre et 2 séries de retouches.",
+        btnSendQuote: "Envoyer l'estimation aux contacts",
+        prevDisclaimer: "Estimation indicative pour projets web et outils interactifs ; validée avant démarrage.",
+        daysWord: (d) => `Délai estimé : ${d} ${d === 1 ? "jour ouvré" : "jours ouvrés"}.`,
+        exTag: "Portfolio",
+        exTitle: "Exemples de projets",
+        exSubtitle: "Cliquez sur un élément ci-dessous pour ouvrir l'exemple interactif.",
+        btnWorkEventi: "Événements & Lieux",
+        btnWorkCosti: "Calculateur Coûts & Économies",
+        btnWorkFinanza: "Taux & Temps",
+        lblEvGuests: "Participants",
+        tipEvGuests: "Nombre estimé de personnes pour calculer places, portions et consommations.",
+        lblEvHours: "Durée (heures)",
+        tipEvHours: "Durée totale de l'événement pour estimer le service et les boissons.",
+        lblEvFormula: "Formule événement / lieu",
+        optEv1: "Apéritif & Boissons (€18/pers.)",
+        optEv2: "Dîner / Menu fixe (€32/pers.)",
+        optEv3: "Soirée privée (€24/pers.)",
+        tipEvFormula: "Tarif indicatif par personne selon la formule proposée.",
+        lblEvDj: "Son / DJ / Animation (+€180)",
+        tipEvDj: "Ajoute un forfait fixe pour sonorisation, DJ ou animation.",
+        lblEvAllest: "Décor & QR menu/photos (+€120)",
+        tipEvAllest: "Inclut l'installation de base et une page QR rapide pour menu ou photos.",
+        lblEvBudget: "Budget événement estimé",
+        lblEvSeats: "Tables (~4/table)",
+        lblEvDrinks: "Boissons estimées",
+        lblEvStaff: "Personnel suggéré",
+        evDisclaimer: "Simulateur paramétrable pour lieux et organisateurs : chaque règle et tarif est modifiable.",
+        lblCostCurrent: "Coût mensuel actuel (€)",
+        tipCostCurrent: "Dépense mensuelle actuelle entre abonnements, usages ou service.",
+        lblCostAlt: "Coût mensuel alternatif (€)",
+        tipCostAlt: "Coût mensuel estimé avec une autre formule ou offre.",
+        lblCostSetup: "Coût initial / mise en place (€)",
+        tipCostSetup: "Frais ponctuel initial éventuel d'activation ou de configuration.",
+        lblCostMonths: "Mois comparés",
+        tipCostMonths: "Durée en mois pour calculer dépense totale et économies nettes.",
+        lblCostNet: "Économies nettes sur la période",
+        lblCostTotCur: "Total actuel",
+        lblCostTotAlt: "Total alternatif",
+        lblYears: "Horizon temporel",
+        yearsWord: (y) => `${y} ${y === 1 ? "an" : "ans"}`,
+        tipYears: "Déplacez le curseur (1–30 ans) pour comparer l'écart entre les deux scénarios.",
+        lblRegime: "Type d'intérêt",
+        optComp: "Intérêts composés (mensuels)",
+        optSimp: "Intérêts simples",
+        tipRegime: "Composé : les intérêts génèrent de nouveaux intérêts. Simple : calculé sur le capital versé.",
+        scenATitle: "Scénario A",
+        lblCapA: "Initial (€)",
+        lblMensA: "Mensuel (€)",
+        lblRateA: "Taux (%)",
+        tipScenA: "Capital initial, versement mensuel et taux annuel estimé pour le Scénario A.",
+        lblFinalA: "Montant final A",
+        scenBTitle: "Scénario B",
+        lblCapB: "Initial (€)",
+        lblMensB: "Mensuel (€)",
+        lblRateB: "Taux (%)",
+        tipScenB: "Paramètres alternatifs du Scénario B pour comparer taux ou versements.",
+        lblFinalB: "Montant final B",
+        lblDiffTitle: "Écart final entre les deux scénarios",
+        thYear: "Année",
+        thDepA: "Versé A",
+        thTotA: "Total A",
+        thDepB: "Versé B",
+        thTotB: "Total B",
+        thDiff: "Écart",
+        finDisclaimer: "Simulation mathématique illustrative hors taxes, frais ou inflation.",
+        cntTag: "Contacts",
+        cntTitle: "Contacts",
+        cntSubtitle: "Écrivez-moi sur WhatsApp ou à l'adresse e-mail ci-dessous.",
+        lblPhone: "Téléphone / WhatsApp",
+        lblEmail: "E-mail",
+        phName: "Votre nom ou activité",
+        phMsg: "Décrivez votre projet ou demande...",
+        btnWaSubmit: "Envoyer sur WhatsApp",
+        waOpening: "Ouverture de WhatsApp vers +39 3201468001...",
+        waQuotePrefix: "Estimation devis"
+      },
+      es: {
+        hdrQuoteBtn: "Pedir presupuesto",
+        heroBio: "Hola, soy Elia — desarrollador web y creador digital. Creo webs modernas, interfaces a medida y herramientas interactivas cuidadas al detalle, acompañando todo el proceso desde la idea hasta su publicación. Apuesto por la rapidez, la claridad y un diseño esencial que funcione de verdad. Explora los proyectos, calcula una estimación con el presupuesto o escríbeme a info@elianic.dev.",
+        toggleQuoteHero: "Pedir presupuesto",
+        toggleWorksSection: "Ejemplos de trabajos",
+        goContactsBtn: "Contactos",
+        prevTag: "Presupuesto",
+        prevTitle: "Pedir presupuesto",
+        prevSubtitle: "Cada opción tiene su explicación justo al lado.",
+        lblTipoProgetto: "Tipo de proyecto",
+        optTipo1: "Landing page única (€120)",
+        optTipo2: "Mini-web escaparate (€220)",
+        optTipo3: "Calculadora / Herramienta (€160)",
+        optTipo4: "Web completa + simulador (€280)",
+        tipTipoProgetto: "Elige la base: página promocional única, escaparate de varias secciones, calculadora interactiva o ambos.",
+        lblExtraNum: "Secciones o cálculos extra",
+        tipExtraNum: "Añade bloques extra (FAQ, galería, precios) o fórmulas de cálculo adicionales (+€25 cada uno).",
+        lblExtraForm: "Formulario contacto / reserva (+€35)",
+        tipExtraForm: "Conecta consultas directamente a WhatsApp, correo o un formulario dedicado.",
+        lblExtraChart: "Gráficos interactivos o resumen (+€45)",
+        tipExtraChart: "Muestra gráficos, curvas y tablas dinámicas para facilitar la lectura.",
+        lblExtraHost: "Publicación online y enlace (+€30)",
+        tipExtraHost: "Publica el proyecto online y comprueba el enlace en móvil y ordenador.",
+        lblExtraUrg: "Entrega prioritaria (+25%)",
+        tipExtraUrg: "Prioriza el trabajo aumentando la estimación un 25% y reduciendo los tiempos.",
+        lblStima: "Estimación orientativa",
+        lblInclusoTitle: "Siempre incluido",
+        lblInclusoDesc: "Diseño adaptable a móvil/PC, código limpio y 2 rondas de ajustes.",
+        btnSendQuote: "Enviar estimación a contactos",
+        prevDisclaimer: "Estimación orientativa para proyectos web y herramientas interactivas; se confirma antes de empezar.",
+        daysWord: (d) => `Entrega estimada: ${d} ${d === 1 ? "día hábil" : "días hábiles"}.`,
+        exTag: "Portafolio",
+        exTitle: "Ejemplos de trabajos",
+        exSubtitle: "Pulsa una opción abajo para abrir el ejemplo interactivo.",
+        btnWorkEventi: "Eventos y Locales",
+        btnWorkCosti: "Calculadora Costes y Ahorro",
+        btnWorkFinanza: "Tasas y Tiempo",
+        lblEvGuests: "Asistentes",
+        tipEvGuests: "Número estimado de personas para calcular mesas, raciones y consumos base.",
+        lblEvHours: "Duración (horas)",
+        tipEvHours: "Duración total del evento para estimar servicio y bebidas.",
+        lblEvFormula: "Fórmula evento / local",
+        optEv1: "Aperitivo y Bebidas (€18/pers.)",
+        optEv2: "Cena / Menú cerrado (€32/pers.)",
+        optEv3: "Fiesta privada (€24/pers.)",
+        tipEvFormula: "Tarifa orientativa por persona según el formato elegido.",
+        lblEvDj: "Sonido / DJ / Animación (+€180)",
+        tipEvDj: "Añade un coste fijo por equipo de sonido, DJ o animación.",
+        lblEvAllest: "Montaje y QR menú/fotos (+€120)",
+        tipEvAllest: "Incluye montaje base y página QR rápida para menú o fotos.",
+        lblEvBudget: "Presupuesto estimado del evento",
+        lblEvSeats: "Mesas (~4/mesa)",
+        lblEvDrinks: "Bebidas estimadas",
+        lblEvStaff: "Personal sugerido",
+        evDisclaimer: "Simulador configurable para locales y eventos: cada regla y precio es adaptable.",
+        lblCostCurrent: "Coste mensual actual (€)",
+        tipCostCurrent: "Lo que pagas hoy al mes entre suscripciones, consumos o servicio actual.",
+        lblCostAlt: "Coste mensual alternativo (€)",
+        tipCostAlt: "Coste mensual estimado al cambiar de plan, formato o proveedor.",
+        lblCostSetup: "Coste inicial / activación (€)",
+        tipCostSetup: "Posible pago único inicial por alta, cambio o configuración.",
+        lblCostMonths: "Meses de comparación",
+        tipCostMonths: "Plazo en meses para calcular gasto total y ahorro neto.",
+        lblCostNet: "Ahorro neto en el período",
+        lblCostTotCur: "Total actual",
+        lblCostTotAlt: "Total alternativo",
+        lblYears: "Horizonte temporal",
+        yearsWord: (y) => `${y} ${y === 1 ? "año" : "años"}`,
+        tipYears: "Mueve el deslizador (1–30 años) para comparar ambos escenarios en el tiempo.",
+        lblRegime: "Tipo de interés",
+        optComp: "Interés compuesto (mensual)",
+        optSimp: "Interés simple",
+        tipRegime: "Compuesto: los intereses generan nuevos intereses. Simple: calculado solo sobre lo aportado.",
+        scenATitle: "Escenario A",
+        lblCapA: "Inicial (€)",
+        lblMensA: "Mensual (€)",
+        lblRateA: "Tasa (%)",
+        tipScenA: "Capital inicial, aportación mensual y tasa anual estimada para el Escenario A.",
+        lblFinalA: "Monto final A",
+        scenBTitle: "Escenario B",
+        lblCapB: "Inicial (€)",
+        lblMensB: "Mensual (€)",
+        lblRateB: "Tasa (%)",
+        tipScenB: "Parámetros alternativos del Escenario B para comparar tasas o aportaciones.",
+        lblFinalB: "Monto final B",
+        lblDiffTitle: "Diferencia final entre escenarios",
+        thYear: "Año",
+        thDepA: "Aportado A",
+        thTotA: "Total A",
+        thDepB: "Aportado B",
+        thTotB: "Total B",
+        thDiff: "Diferencia",
+        finDisclaimer: "Simulación matemática ilustrativa sin impuestos, comisiones ni inflación.",
+        cntTag: "Contactos",
+        cntTitle: "Contactos",
+        cntSubtitle: "Escríbeme por WhatsApp o al correo que aparece abajo.",
+        lblPhone: "Teléfono / WhatsApp",
+        lblEmail: "Correo",
+        phName: "Tu nombre o negocio",
+        phMsg: "Describe tu proyecto o consulta...",
+        btnWaSubmit: "Enviar mensaje por WhatsApp",
+        waOpening: "Abriendo WhatsApp hacia +39 3201468001...",
+        waQuotePrefix: "Estimación presupuesto"
+      }
+    };
+
+    // Toggle Quote section
+    const quoteSection = document.getElementById("preventivo-section");
+    const quoteButtons = [
+      document.getElementById("toggleQuoteHeader"),
+      document.getElementById("toggleQuoteHero")
+    ];
+
+    function toggleQuote() {
+      const willOpen = !quoteSection.classList.contains("is-visible");
+      quoteSection.classList.toggle("is-visible", willOpen);
+      quoteButtons.forEach(b => b.classList.toggle("is-open", willOpen));
+      if (willOpen) {
+        quoteSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    quoteButtons.forEach(btn => btn.addEventListener("click", toggleQuote));
+
+    // Toggle Works section & individual items
+    const worksSection = document.getElementById("esempi-section");
+    const toggleWorksBtn = document.getElementById("toggleWorksSection");
+
+    toggleWorksBtn.addEventListener("click", () => {
+      const willOpen = !worksSection.classList.contains("is-visible");
+      worksSection.classList.toggle("is-visible", willOpen);
+      toggleWorksBtn.classList.toggle("is-open", willOpen);
+      if (willOpen) {
+        worksSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    const workBtns = document.querySelectorAll("[data-work]");
+    workBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.work;
+        const box = document.getElementById("work-" + key);
+        const willOpen = !box.classList.contains("is-visible");
+        box.classList.toggle("is-visible", willOpen);
+        btn.classList.toggle("is-open", willOpen);
+        if (willOpen && key === "finanza") {
+          calcolaInteressi();
+        }
+      });
+    });
+
+    // Language switcher
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = I18N[lang];
+
+      const textIds = [
+        "hdrQuoteBtn", "heroBio", "toggleQuoteHero", "toggleWorksSection", "goContactsBtn",
+        "prevTag", "prevTitle", "prevSubtitle", "lblTipoProgetto", "optTipo1", "optTipo2",
+        "optTipo3", "optTipo4", "tipTipoProgetto", "lblExtraNum", "tipExtraNum", "lblExtraForm",
+        "tipExtraForm", "lblExtraChart", "tipExtraChart", "lblExtraHost", "tipExtraHost",
+        "lblExtraUrg", "tipExtraUrg", "lblStima", "lblInclusoTitle", "lblInclusoDesc",
+        "btnSendQuote", "prevDisclaimer", "exTag", "exTitle", "exSubtitle",
+        "btnWorkEventi", "btnWorkCosti", "btnWorkFinanza",
+        "lblEvGuests", "tipEvGuests", "lblEvHours", "tipEvHours", "lblEvFormula",
+        "optEv1", "optEv2", "optEv3", "tipEvFormula", "lblEvDj", "tipEvDj",
+        "lblEvAllest", "tipEvAllest", "lblEvBudget", "lblEvSeats", "lblEvDrinks",
+        "lblEvStaff", "evDisclaimer", "lblCostCurrent", "tipCostCurrent", "lblCostAlt",
+        "tipCostAlt", "lblCostSetup", "tipCostSetup", "lblCostMonths", "tipCostMonths",
+        "lblCostNet", "lblCostTotCur", "lblCostTotAlt", "lblYears", "tipYears",
+        "lblRegime", "optComp", "optSimp", "tipRegime", "scenATitle", "lblCapA",
+        "lblMensA", "lblRateA", "tipScenA", "lblFinalA", "scenBTitle", "lblCapB",
+        "lblMensB", "lblRateB", "tipScenB", "lblFinalB", "lblDiffTitle", "thYear",
+        "thDepA", "thTotA", "thDepB", "thTotB", "thDiff", "finDisclaimer",
+        "cntTag", "cntTitle", "cntSubtitle", "lblPhone", "lblEmail", "btnWaSubmit"
+      ];
+
+      textIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && t[id]) el.textContent = t[id];
+      });
+
+      document.getElementById("nome").placeholder = t.phName;
+      document.getElementById("messaggio").placeholder = t.phMsg;
+
+      calcolaPreventivo();
+      calcolaEventi();
+      calcolaCosti();
+      calcolaInteressi();
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyLanguage(btn.dataset.lang);
+      });
+    });
+
+    // --- 1. PREVENTIVATORE ---
+    const tipoProgetto = document.getElementById("tipoProgetto");
+    const numExtraPagine = document.getElementById("numExtraPagine");
+    const labelPagine = document.getElementById("labelPagine");
+    const prevExtras = document.querySelectorAll(".prev-extra");
+    const urgenza = document.getElementById("urgenza");
+    const prevTotale = document.getElementById("prevTotale");
+    const prevDettagli = document.getElementById("prevDettagli");
+
+    function calcolaPreventivo() {
+      const t = I18N[currentLang];
+      const selected = tipoProgetto.options[tipoProgetto.selectedIndex];
+      let base = Number(selected.value);
+      let giorni = Number(selected.dataset.days);
+
+      const extraPagine = Number(numExtraPagine.value);
+      labelPagine.textContent = extraPagine;
+      base += extraPagine * 25;
+      giorni += Math.ceil(extraPagine * 0.5);
+
+      prevExtras.forEach(chk => {
+        if (chk.checked) {
+          base += Number(chk.value);
+          giorni += Number(chk.dataset.days);
+        }
+      });
+
+      if (urgenza.checked) {
+        base = Math.round(base * Number(urgenza.value));
+        giorni = Math.max(1, Math.ceil(giorni * 0.7));
+      }
+
+      prevTotale.textContent = `€ ${base.toLocaleString("it-IT")}`;
+      prevDettagli.textContent = t.daysWord(giorni);
+    }
+
+    [tipoProgetto, numExtraPagine, urgenza, ...prevExtras].forEach(el => {
+      el.addEventListener("input", calcolaPreventivo);
+      el.addEventListener("change", calcolaPreventivo);
+    });
+
+    // --- 2A. EVENTI & LOCALI ---
+    const evPersone = document.getElementById("evPersone");
+    const evOre = document.getElementById("evOre");
+    const evFormula = document.getElementById("evFormula");
+    const evExtras = document.querySelectorAll(".ev-extra");
+
+    function calcolaEventi() {
+      const persone = Number(evPersone.value);
+      const ore = Number(evOre.value);
+      const tariffaPers = Number(evFormula.value);
+
+      document.getElementById("labelGuests").textContent = persone;
+      document.getElementById("labelHours").textContent = `${ore} h`;
+
+      let extraFisso = 0;
+      evExtras.forEach(chk => {
+        if (chk.checked) extraFisso += Number(chk.value);
+      });
+
+      const extraDurata = ore > 4 ? (ore - 4) * 25 : 0;
+      const totale = Math.round(persone * tariffaPers + extraFisso + extraDurata);
+      const media = persone > 0 ? Math.round(totale / persone) : 0;
+
+      const tavoli = Math.max(1, Math.ceil(persone / 4));
+      const drink = Math.round(persone * Math.max(1.5, ore * 0.75));
+      const staff = Math.max(2, Math.ceil(persone / 25) + (ore >= 6 ? 1 : 0));
+
+      document.getElementById("evTotale").textContent = `€ ${totale.toLocaleString("it-IT")}`;
+      document.getElementById("evMedia").textContent = `€ ${media.toLocaleString("it-IT")} / pers.`;
+      document.getElementById("evTavoli").textContent = `${tavoli}`;
+      document.getElementById("evDrink").textContent = `${drink}`;
+      document.getElementById("evStaff").textContent = `${staff}`;
+    }
+
+    [evPersone, evOre, evFormula, ...evExtras].forEach(el => {
+      el.addEventListener("input", calcolaEventi);
+      el.addEventListener("change", calcolaEventi);
+    });
+
+    // --- 2B. CALCOLATORE COSTI & RISPARMIO ---
+    const costIds = ["costAttuale", "costAlternativa", "costSetup", "costMesi"];
+
+    function calcolaCosti() {
+      const attuale = Math.max(0, Number(document.getElementById("costAttuale").value) || 0);
+      const alternativa = Math.max(0, Number(document.getElementById("costAlternativa").value) || 0);
+      const setup = Math.max(0, Number(document.getElementById("costSetup").value) || 0);
+      const mesi = Math.max(1, Number(document.getElementById("costMesi").value) || 12);
+
+      document.getElementById("labelCostMonths").textContent = `${mesi}`;
+
+      const totAttuale = attuale * mesi;
+      const totAlternativa = alternativa * mesi + setup;
+      const risparmioNetto = totAttuale - totAlternativa;
+      const risparmioMensile = attuale - alternativa;
+
+      let pareggioText = "—";
+      if (risparmioMensile > 0 && setup > 0) {
+        const mesiPareggio = Math.ceil(setup / risparmioMensile);
+        pareggioText = `${mesiPareggio} ${mesiPareggio === 1 ? "mese" : "mesi"}`;
+      } else if (risparmioMensile > 0 && setup === 0) {
+        pareggioText = "0 mesi";
+      }
+
+      document.getElementById("costNetto").textContent = `${risparmioNetto >= 0 ? "" : "-"}€ ${Math.abs(Math.round(risparmioNetto)).toLocaleString("it-IT")}`;
+      document.getElementById("costBreakEven").textContent = `Break-even: ${pareggioText}`;
+      document.getElementById("costTotAtt").textContent = `€ ${Math.round(totAttuale).toLocaleString("it-IT")}`;
+      document.getElementById("costTotAlt").textContent = `€ ${Math.round(totAlternativa).toLocaleString("it-IT")}`;
+    }
+
+    costIds.forEach(id => {
+      document.getElementById(id).addEventListener("input", calcolaCosti);
+      document.getElementById(id).addEventListener("change", calcolaCosti);
+    });
+
+    // --- 2C. TASSI & TEMPO ---
+    const intIds = ["intAnni", "intRegime", "capA", "mensA", "tassoA", "capB", "mensB", "tassoB"];
+    const formatEuro = val => "€ " + Math.round(val).toLocaleString("it-IT");
+
+    function simulaSerie(capIniziale, mensile, tassoAnnuo, anni, regime) {
+      const punti = [{ anno: 0, versato: capIniziale, totale: capIniziale }];
+      const rMensile = (tassoAnnuo / 100) / 12;
+
+      if (regime === "composto") {
+        let saldo = capIniziale;
+        let versato = capIniziale;
+        for (let a = 1; a <= anni; a++) {
+          for (let m = 0; m < 12; m++) {
+            saldo = (saldo + mensile) * (1 + rMensile);
+            versato += mensile;
+          }
+          punti.push({ anno: a, versato, totale: saldo });
+        }
+      } else {
+        let versato = capIniziale;
+        let interessiAccumulati = 0;
+        for (let a = 1; a <= anni; a++) {
+          for (let m = 0; m < 12; m++) {
+            versato += mensile;
+            interessiAccumulati += versato * rMensile;
+          }
+          punti.push({ anno: a, versato, totale: versato + interessiAccumulati });
+        }
+      }
+      return punti;
+    }
+
+    function disegnaGrafico(serieA, serieB) {
+      const canvas = document.getElementById("interestChart");
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = 260 * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = 260;
+      const pad = { top: 24, right: 20, bottom: 32, left: 64 };
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const maxVal = Math.max(
+        ...serieA.map(p => p.totale),
+        ...serieB.map(p => p.totale),
+        100
+      );
+
+      ctx.strokeStyle = "#282238";
+      ctx.fillStyle = "#a7a0be";
+      ctx.font = "11px system-ui, sans-serif";
+      ctx.textAlign = "right";
+
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.top + (plotH / 4) * i;
+        const val = maxVal * (1 - i / 4);
+        ctx.beginPath();
+        ctx.moveTo(pad.left, y);
+        ctx.lineTo(w - pad.right, y);
+        ctx.stroke();
+        ctx.fillText("€" + Math.round(val).toLocaleString("it-IT"), pad.left - 8, y + 4);
+      }
+
+      ctx.textAlign = "center";
+      const n = serieA.length - 1;
+      const stepX = n > 0 ? plotW / n : plotW;
+      serieA.forEach((p, idx) => {
+        if (n <= 12 || idx % Math.ceil(n / 10) === 0 || idx === n) {
+          const x = pad.left + idx * stepX;
+          ctx.fillText(p.anno + "y", x, h - 10);
+        }
+      });
+
+      function tracciaLinea(serie, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        serie.forEach((p, idx) => {
+          const x = pad.left + idx * stepX;
+          const y = pad.top + plotH - (p.totale / maxVal) * plotH;
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      tracciaLinea(serieB, "#7e22ce");
+      tracciaLinea(serieA, "#c77dff");
+    }
+
+    function calcolaInteressi() {
+      const t = I18N[currentLang];
+      const anni = Number(document.getElementById("intAnni").value);
+      const regime = document.getElementById("intRegime").value;
+      document.getElementById("labelAnni").textContent = t.yearsWord(anni);
+
+      const capA = Math.max(0, Number(document.getElementById("capA").value) || 0);
+      const mensA = Math.max(0, Number(document.getElementById("mensA").value) || 0);
+      const tassoA = Math.max(0, Number(document.getElementById("tassoA").value) || 0);
+
+      const capB = Math.max(0, Number(document.getElementById("capB").value) || 0);
+      const mensB = Math.max(0, Number(document.getElementById("mensB").value) || 0);
+      const tassoB = Math.max(0, Number(document.getElementById("tassoB").value) || 0);
+
+      const serieA = simulaSerie(capA, mensA, tassoA, anni, regime);
+      const serieB = simulaSerie(capB, mensB, tassoB, anni, regime);
+
+      const finA = serieA[serieA.length - 1];
+      const finB = serieB[serieB.length - 1];
+
+      document.getElementById("resA").textContent = formatEuro(finA.totale);
+      document.getElementById("subA").textContent = `${formatEuro(finA.versato)} | +${formatEuro(finA.totale - finA.versato)}`;
+
+      document.getElementById("resB").textContent = formatEuro(finB.totale);
+      document.getElementById("subB").textContent = `${formatEuro(finB.versato)} | +${formatEuro(finB.totale - finB.versato)}`;
+
+      const diff = finA.totale - finB.totale;
+      const diffEl = document.getElementById("diffAB");
+      if (Math.abs(diff) < 1) {
+        diffEl.textContent = "A = B";
+      } else if (diff > 0) {
+        diffEl.textContent = `+ ${formatEuro(diff)} (A > B)`;
+      } else {
+        diffEl.textContent = `+ ${formatEuro(Math.abs(diff))} (B > A)`;
+      }
+
+      const tbody = document.getElementById("interestTableBody");
+      tbody.innerHTML = "";
+      for (let i = 1; i < serieA.length; i++) {
+        const a = serieA[i];
+        const b = serieB[i];
+        const d = a.totale - b.totale;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${a.anno}</td>
+          <td>${formatEuro(a.versato)}</td>
+          <td style="color: var(--purple-bright); font-weight: 600;">${formatEuro(a.totale)}</td>
+          <td>${formatEuro(b.versato)}</td>
+          <td style="color: #d8b4fe; font-weight: 600;">${formatEuro(b.totale)}</td>
+          <td>${d >= 0 ? "+" : "-"}${formatEuro(Math.abs(d))}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      disegnaGrafico(serieA, serieB);
+    }
+
+    intIds.forEach(id => {
+      document.getElementById(id).addEventListener("input", calcolaInteressi);
+      document.getElementById(id).addEventListener("change", calcolaInteressi);
+    });
+    window.addEventListener("resize", () => {
+      if (document.getElementById("work-finanza").classList.contains("is-visible")) {
+        calcolaInteressi();
+      }
+    });
+
+    // Send quote summary into contact message
+    document.getElementById("btnSendQuote").addEventListener("click", () => {
+      const t = I18N[currentLang];
+      const voce = tipoProgetto.options[tipoProgetto.selectedIndex].text;
+      const msgBox = document.getElementById("messaggio");
+      msgBox.value = `${t.waQuotePrefix}: ${voce} — ${prevTotale.textContent} (${prevDettagli.textContent})`;
+    });
+
+    // WhatsApp submit
+    const waForm = document.getElementById("whatsappForm");
+    const status = document.getElementById("status");
+    waForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const t = I18N[currentLang];
+      const nome = document.getElementById("nome").value.trim();
+      const messaggio = document.getElementById("messaggio").value.trim();
+      const testo = `${nome}: ${messaggio}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(testo)}`;
+      status.textContent = t.waOpening;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    applyLanguage("it");
+  </script>
+</body>
+</html>
